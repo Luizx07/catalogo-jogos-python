@@ -1,10 +1,4 @@
 import csv
-from difflib import SequenceMatcher
-from difflib import SequenceMatcher
-import re
-import requests
-import os
-from dotenv import load_dotenv
 from jogo import Jogo
 import jogo
 
