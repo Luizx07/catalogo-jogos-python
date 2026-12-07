@@ -109,49 +109,50 @@ class Catalogo:
                 if termo in self._normalizar(jogo.genero)]
 
 #===============================================================================================#
+
 # Exportar o csv
-    def exportar(self, caminho):
-        with open(caminho, "w", encoding="utf-8", newline="") as arquivo:
-            escrever = csv.writer(arquivo)
-            cabecalho = ["titulo", "desenvolvedora", "genero", "ano", "preco", "plataforma", "classificacao", "modo", "favorito"]
-            escrever.writerow(cabecalho)
+def exportar(self, caminho):
+    with open(caminho, "w", encoding="utf-8", newline="") as arquivo:
+        escrever = csv.writer(arquivo)
+        cabecalho = ["titulo", "desenvolvedora", "genero", "ano", "preco", "plataforma", "classificacao", "modo", "favorito"]
+        escrever.writerow(cabecalho)
 
-            for jogo in self.jogos:
-                if jogo in self.favoritos:
-                    favorito = 1
-                else:
-                    favorito = 0
+        for jogo in self.jogos:
+            if jogo in self.favoritos:
+                favorito = 1
+            else:
+                favorito = 0
 
-                dados = [jogo.titulo,
-                         jogo.desenvolvedora,
-                         jogo.genero,
-                         jogo.ano,
-                         jogo.preco,
-                         ", ".join(jogo.plataforma),
-                         jogo.classificacao,
-                         ", ".join(jogo.modo),
-                         favorito]
-                escrever.writerow(dados)
+            dados = [jogo.titulo,
+                     jogo.desenvolvedora,
+                     jogo.genero,
+                     jogo.ano,
+                     jogo.preco,
+                     ", ".join(jogo.plataforma),
+                     jogo.classificacao,
+                     jogo.modo,
+                     favorito]
+            escrever.writerow(dados)
 
 
-    def importar_csv(self, caminho):
-        with open(caminho, "r", encoding="utf-8", newline="") as arquivo:
-            ler = csv.DictReader(arquivo)
+def importar_csv(self, caminho):
+    with open(caminho, "r", encoding="utf-8", newline="") as arquivo:
+        ler = csv.DictReader(arquivo)
 
-            for linha in ler:
-                titulo = linha["titulo"]
-                desenvolvedora = linha["desenvolvedora"]
-                genero = linha["genero"]
-                ano = int(linha["ano"])
-                preco = float(linha["preco"])
-                plataforma = linha["plataforma"].split(", ")
-                classificacao = linha["classificacao"]
-                modo = linha["modo"].split(", ")
-                favorito = int(linha.get("favorito", "0"))
+        for linha in ler:
+            titulo = linha["titulo"]
+            desenvolvedora = linha["desenvolvedora"]
+            genero = linha["genero"]
+            ano = int(linha["ano"])
+            preco = float(linha["preco"])
+            plataforma = linha["plataforma"].split(", ")
+            classificacao = int(linha["classificacao"])
+            modo = linha["modo"]
+            favorito = int(linha.get("favorito", "0"))
 
-                jogo = Jogo(titulo, desenvolvedora, genero, ano, preco, plataforma, classificacao, modo)
-                adicionar = self.adicionar_jogo(jogo)
+            jogo = Jogo(titulo, desenvolvedora, genero, ano, preco, plataforma, classificacao, modo)
+            adicionar = self.adicionar_jogo(jogo)
 
-                if adicionar is not False:
-                    if favorito == 1:
-                        self.favoritos.append(jogo)
+            if adicionar is not False:
+                if favorito == 1:
+                    self.favoritos.append(jogo)
