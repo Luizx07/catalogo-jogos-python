@@ -1,5 +1,6 @@
 import csv
 from jogo import Jogo
+import jogo
 
 class Catalogo:
     def __init__(self):
@@ -24,6 +25,39 @@ class Catalogo:
                 return True
 
         return False
+
+    def adicionar_jogo(self, jogo):
+        #Validação
+        if not isinstance(jogo, Jogo):
+            raise TypeError("É necessário informar um objeto da classe Jogo")
+
+        if self.verificar_duplicidade(jogo):
+            print(f"Cadastro do jogo {jogo}, não realizado")
+            return False
+
+        self.jogos.append(jogo)
+        print(f"O jogo {jogo.titulo} foi adicionado ao catalogo!")
+        return True
+    
+    def remover_jogo(self, jogo):
+        # Validando o tipo do objeto
+        if not isinstance(jogo, Jogo):
+            raise TypeError("É necessário informar um objeto da classe Jogo")
+
+        # Verificando se o jogo existe no catálogo
+        if jogo not in self.jogos:
+            print(f"O jogo {jogo.titulo} não foi encontrado no catálogo.")
+            return False
+
+        # Removendo dos favoritos, caso esteja favoritado
+        if jogo in self.favoritos:
+            self.favoritos.remove(jogo)
+
+        # Removendo da lista de jogos
+        self.jogos.remove(jogo)
+
+        print(f"O jogo {jogo.titulo} foi removido do catálogo!")
+        return True
 
     def favoritar(self, jogo):
         if jogo not in self.jogos or jogo in self.favoritos:
