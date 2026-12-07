@@ -32,7 +32,7 @@ class Catalogo:
             raise TypeError("É necessário informar um objeto da classe Jogo")
 
         if self.verificar_duplicidade(jogo):
-            print(f"Cadastro do jogo {jogo}, não realizado")
+            print(f"Cadastro do jogo {jogo.titulo}, não realizado")
             return False
 
         self.jogos.append(jogo)
